@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Student Profile</h2>
+
+    <form method="POST">
+
+        <label>Name</label>
+        <input type="text" name="name"
+               value="{{ student.name }}" required>
+
+        <label>USN</label>
+        <input type="text" value="{{ student.usn }}" disabled>
+
+        <label>Email</label>
+        <input type="email" value="{{ student.email }}" disabled>
+
+        <label>Branch</label>
+        <input type="text" name="branch"
+               value="{{ student.branch or '' }}" required>
+
+        <button class="btn full" type="submit">
+            Update Profile
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

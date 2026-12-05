@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for Company{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Company Application</h2>
+
+    <h3>{{ company.company_name }}</h3>
+
+    <p>Job Role: {{ company.job_role }}</p>
+
+    <p>Package: {{ company.package }}</p>
+
+    <p>Eligibility: {{ company.eligibility }}</p>
+
+    <p>Skills: {{ company.required_skills }}</p>
+
+    <form method="POST">
+        <p>Are you sure you want to apply for this company?</p>
+
+        <button type="submit" class="btn full">
+            Confirm Application
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

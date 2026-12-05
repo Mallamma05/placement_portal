@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Mock Test{% endblock %}
+
+{% block content %}
+
+<div class="section">
+
+    <h1>Online Mock Test</h1>
+
+    <p>Select one answer for every question.</p>
+
+    <form method="POST">
+
+        {% for q in questions %}
+
+        <div class="question-card">
+
+            <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+            <label>
+                <input type="radio" name="q{{ q.id }}" value="1" required>
+                {{ q.option1 }}
+            </label>
+
+            <label>
+                <input type="radio" name="q{{ q.id }}" value="2">
+                {{ q.option2 }}
+            </label>
+
+            <label>
+                <input type="radio" name="q{{ q.id }}" value="3">
+                {{ q.option3 }}
+            </label>
+
+            <label>
+                <input type="radio" name="q{{ q.id }}" value="4">
+                {{ q.option4 }}
+            </label>
+
+        </div>
+
+        {% else %}
+            <p>No questions available.</p>
+        {% endfor %}
+
+        {% if questions %}
+            <button type="submit" class="btn">Submit Test</button>
+        {% endif %}
+
+    </form>
+
+</div>
+
+{% endblock %}

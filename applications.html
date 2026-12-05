@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <h1>My Placement Applications</h1>
+
+    <table>
+
+        <tr>
+            <th>Company</th>
+            <th>Job Role</th>
+            <th>Package</th>
+            <th>Status</th>
+            <th>Applied Date</th>
+        </tr>
+
+        {% for application in applications %}
+
+        <tr>
+            <td>{{ application.company_name }}</td>
+            <td>{{ application.job_role }}</td>
+            <td>{{ application.package }}</td>
+            <td>
+                <span class="status">
+                    {{ application.status }}
+                </span>
+            </td>
+            <td>{{ application.applied_at }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">You have not applied to any companies.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <a href="/companies" class="btn">Explore Companies</a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <h1>Welcome, {{ student.name }}!</h1>
+
+    <p>Here is your placement preparation overview.</p>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>{{ companies }}</h2>
+            <p>Available Companies</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ applications }}</h2>
+            <p>Applications</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ tests }}</h2>
+            <p>Mock Tests Completed</p>
+        </div>
+
+    </div>
+
+    <h2>Quick Access</h2>
+
+    <div class="card-container">
+
+        <a href="/preparation" class="card">
+            <h3>Preparation</h3>
+            <p>Improve your placement skills.</p>
+        </a>
+
+        <a href="/mock-test" class="card">
+            <h3>Mock Test</h3>
+            <p>Test your knowledge.</p>
+        </a>
+
+        <a href="/companies" class="card">
+            <h3>Companies</h3>
+            <p>Explore job opportunities.</p>
+        </a>
+
+        <a href="/applications" class="card">
+            <h3>Track Applications</h3>
+            <p>Check your application status.</p>
+        </a>
+
+    </div>
+
+    <h2>Recent Test Results</h2>
+
+    <table>
+        <tr>
+            <th>Score</th>
+            <th>Total</th>
+            <th>Date</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result.score }}</td>
+            <td>{{ result.total }}</td>
+            <td>{{ result.test_date }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No tests completed yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</section>
+
+{% endblock %}

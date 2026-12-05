@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Student Registration</h2>
+
+    <form method="POST">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>USN</label>
+        <input type="text" name="usn" required>
+
+        <label>Branch</label>
+        <select name="branch" required>
+            <option value="">Select Branch</option>
+            <option value="CSE">Computer Science</option>
+            <option value="ISE">Information Science</option>
+            <option value="ECE">Electronics</option>
+            <option value="EEE">Electrical</option>
+            <option value="ME">Mechanical</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password (minimum 8 characters)</label>
+        <input type="password" name="password" minlength="8" required>
+
+        <button type="submit" class="btn full">Register</button>
+    </form>
+
+    <p>Already registered? <a href="/login">Login here</a></p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Companies{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <h1>Available Companies</h1>
+
+    <p>Explore placement opportunities and apply.</p>
+
+    <div class="card-container">
+
+        {% for company in companies %}
+
+        <div class="card">
+
+            <h2>{{ company.company_name }}</h2>
+
+            <p><b>Job Role:</b> {{ company.job_role }}</p>
+
+            <p><b>Package:</b> {{ company.package }}</p>
+
+            <p><b>Eligibility:</b> {{ company.eligibility }}</p>
+
+            <p><b>Required Skills:</b> {{ company.required_skills }}</p>
+
+            <p><b>Deadline:</b> {{ company.deadline }}</p>
+
+            <a href="{{ url_for('apply', company_id=company.id) }}"
+               class="btn">Apply Now</a>
+
+        </div>
+
+        {% else %}
+
+        <p>No companies available currently.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

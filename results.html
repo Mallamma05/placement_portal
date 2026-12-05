@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Test Results{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <h1>My Test Results</h1>
+
+    <table>
+        <tr>
+            <th>Score</th>
+            <th>Total Questions</th>
+            <th>Percentage</th>
+            <th>Date</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result.score }}</td>
+            <td>{{ result.total }}</td>
+            <td>
+                {% if result.total > 0 %}
+                    {{ "%.1f"|format(result.score * 100 / result.total) }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </td>
+            <td>{{ result.test_date }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No results available.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/mock-test" class="btn">Take Another Test</a>
+
+</section>
+
+{% endblock %}
